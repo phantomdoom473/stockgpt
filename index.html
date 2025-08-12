@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>📈 StockGPT</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>📈 StockGPT</h1>
+        <h2>Top Stocks to Watch</h2>
+        {% if stocks %}
+            <div class="card-container">
+                {% for stock in stocks %}
+                    <div class="stock-card">
+                        <h3>{{ stock.name }} ({{ stock.symbol }})</h3>
+                        <p>Price: ${{ stock.price }}</p>
+                        <p>Market Cap: {{ stock.market_cap }}</p>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p>No stocks match the criteria today.</p>
+        {% endif %}
+    </div>
+</body>
+</html>
